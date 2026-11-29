@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [3.1.0]
+
+### Fixed
+
+- close frame の status code 1012 (Service Restart) / 1013 (Try Again Later) / 1014 (Bad Gateway) を受信で拒否し、送信もできなかった これらは IANA の WebSocket Close Code Number registry に登録済みの code で、受信 (`validate_close_code` / `ClosePayload::parse`) と送信 (`CloseCode::is_sendable`) の両方で受け付ける 受信と送信の判定は同じ 1 つの関数に揃えた
+- 試験: registry の 1000-2999 の表と RFC 6455 7.4 の範囲から作った期待値と、全 `u16` を受信・送信の両方で突き合わせる (`tests/close_code_registry.rs`)
+
 ## [3.0.0]
 
 ### Changed (破壊的)

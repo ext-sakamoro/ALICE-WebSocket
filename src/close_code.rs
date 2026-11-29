@@ -65,13 +65,26 @@ impl CloseCode {
     }
 
     /// Returns `true` if this close code is valid to send in a close frame.
+    ///
+    /// The same set [`validate_close_code`] accepts on receive.
     #[must_use]
     pub const fn is_sendable(self) -> bool {
-        let c = self.to_u16();
-        // 1005, 1006, 1015 must not be sent
-        // Valid ranges: 1000-1003, 1007-1011, 3000-4999
-        matches!(c, 1000..=1003 | 1007..=1011 | 3000..=4999)
+        is_frame_code(self.to_u16())
     }
+}
+
+/// The codes that may appear in a close frame, on either side.
+///
+/// - 1000-1003 and 1007-1014: the codes registered in the IANA "WebSocket Close Code Number"
+///   registry for the 1000-2999 range (RFC 6455 Section 7.4.1 defines 1000-1011; 1012 Service
+///   Restart, 1013 Try Again Later and 1014 Bad Gateway were registered later).
+/// - Not 1004 (reserved), 1005, 1006 and 1015: RFC 6455 Section 7.4.1 says these must not be
+///   set as the status code of a close frame.
+/// - Not 1016-2999: unassigned in the range RFC 6455 Section 7.4.2 reserves for the protocol.
+/// - 3000-4999: the ranges RFC 6455 Section 7.4.2 gives to registered libraries and to
+///   private use.
+const fn is_frame_code(code: u16) -> bool {
+    matches!(code, 1000..=1003 | 1007..=1014 | 3000..=4999)
 }
 
 /// Validate that a close code is legal to appear in a close frame.
@@ -80,8 +93,9 @@ impl CloseCode {
 ///
 /// Returns `WsError::InvalidCloseCode` if the code is not valid.
 pub const fn validate_close_code(code: u16) -> Result<(), WsError> {
-    match code {
-        1000..=1003 | 1007..=1011 | 3000..=4999 => Ok(()),
-        _ => Err(WsError::InvalidCloseCode(code)),
+    if is_frame_code(code) {
+        Ok(())
+    } else {
+        Err(WsError::InvalidCloseCode(code))
     }
 }
