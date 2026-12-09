@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Security
+- serde_core / serde_derive を 1.0.229 から 1.0.230 へ (1.0.229 が取り下げられた、Cargo.lock、他の依存は動かしていない)
+
 ## [3.1.0]
 
 ### Fixed
