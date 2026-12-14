@@ -4,8 +4,8 @@ version = 4
 
 [[package]]
 name = "alice-crypto"
-version = "0.7.0"
-source = "git+https://github.com/ext-sakamoro/ALICE-Crypto?branch=main#fa5c668d8ff91977572c67ea44afeb82983fb649"
+version = "0.7.1"
+source = "git+https://github.com/ext-sakamoro/ALICE-Crypto?branch=main#0e9f9879f7052e51eff9da6e59a1ad7c2ab50565"
 dependencies = [
  "chacha20",
  "getrandom",
